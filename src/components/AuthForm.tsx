@@ -24,7 +24,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ onAuthSuccess }) => {
 
       const { token, userId, username: name } = res.data;
 
-      // 👉 Context経由で統一管理（重要）
+      // Context経由で認証情報を統一管理
       setAuth(token, userId, name);
 
       onAuthSuccess();

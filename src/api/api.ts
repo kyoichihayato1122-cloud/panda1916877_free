@@ -2,7 +2,7 @@ import axios from "axios";
 
 // Axios インスタンス作成
 export const api = axios.create({
-  baseURL: "http://localhost:4000/api", // バックエンド API の URL
+  baseURL: "http://localhost:4000/api", // ← localhost に統一
   headers: {
     "Content-Type": "application/json",
   },

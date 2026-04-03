@@ -1,22 +1,23 @@
-// src/App.tsx
 import React, { useState } from "react";
 import { AuthProvider, useAuth } from "./context/AuthContext";
-import {AuthForm} from "./components/AuthForm";
+import { AuthForm } from "./components/AuthForm";
 import GameBoard from "./components/GameBoard";
+import Lobby from "./components/Lobby";
 
 const AppContent: React.FC = () => {
   const { token } = useAuth();
   const [loggedIn, setLoggedIn] = useState(!!token);
+  const [roomId, setRoomId] = useState<string | null>(null);
 
-  const handleAuthSuccess = () => {
-    setLoggedIn(true);
-  };
+  if (!loggedIn) {
+    return <AuthForm onAuthSuccess={() => setLoggedIn(true)} />;
+  }
 
-  return loggedIn ? (
-    <GameBoard />
-  ) : (
-    <AuthForm onAuthSuccess={handleAuthSuccess} />
-  );
+  if (!roomId) {
+    return <Lobby onJoin={setRoomId} />;
+  }
+
+  return <GameBoard roomId={roomId} />;
 };
 
 const App: React.FC = () => {
